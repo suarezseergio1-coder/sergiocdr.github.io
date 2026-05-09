@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Mamá ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    overflow:hidden;
+    height:100vh;
+    background:linear-gradient(135deg,#ff4f87,#ff7ba5,#ffd8e6);
+    position:relative;
+    color:white;
+}
+
+/* CORAZONES */
+
+.heart{
+    position:absolute;
+    top:-10%;
+    animation:caer linear infinite;
+    opacity:0.7;
+    z-index:1;
+}
+
+@keyframes caer{
+    0%{
+        transform:translateY(-10vh) scale(0);
+    }
+
+    100%{
+        transform:translateY(120vh) scale(1.5);
+    }
+}
+
+/* PANTALLAS */
+
+.pantalla{
+    position:absolute;
+    width:100%;
+    height:100%;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    padding:20px;
+    text-align:center;
+    z-index:2;
+}
+
+.activa{
+    display:flex;
+}
+
+/* TARJETAS */
+
+.card{
+    width:100%;
+    max-width:550px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(12px);
+    padding:30px;
+    border-radius:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    animation:aparecer 1s ease;
+}
+
+@keyframes aparecer{
+    from{
+        opacity:0;
+        transform:scale(0.7);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+.card h1{
+    font-size:2rem;
+    margin-bottom:20px;
+}
+
+.card p{
+    line-height:1.8;
+    font-size:1rem;
+}
+
+/* BOTONES */
+
+.botones{
+    margin-top:25px;
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+button{
+    padding:15px 25px;
+    border:none;
+    border-radius:50px;
+    background:white;
+    color:#ff2f6d;
+    font-size:1rem;
+    font-weight:700;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.08);
+}
+
+/* GALERIA */
+
+.galeria{
+    margin-top:20px;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+}
+
+.galeria img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    border-radius:20px;
+    border:3px solid white;
+    animation:zoom 4s infinite alternate;
+}
+
+@keyframes zoom{
+    from{
+        transform:scale(1);
+    }
+
+    to{
+        transform:scale(1.05);
+    }
+}
+
+/* SOBRE */
+
+.sobre{
+    font-size:6rem;
+    animation:latido 1.5s infinite;
+    cursor:pointer;
+}
+
+@keyframes latido{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.08);}
+    100%{transform:scale(1);}
+}
+
+/* FINAL */
+
+.final h1{
+    font-size:3rem;
+    text-shadow:0 0 20px white;
+    animation:latido 1.5s infinite;
+}
+
+.final p{
+    margin-top:20px;
+    line-height:2;
+    font-size:1.2rem;
+}
+
+.flores{
+    font-size:3rem;
+    margin:20px 0;
+    animation:girar 5s linear infinite;
+}
+
+@keyframes girar{
+    from{
+        transform:rotate(0deg);
+    }
+
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+.resaltar{
+    color:#fff6a5;
+    font-weight:700;
+}
+
+/* CONTADOR */
+
+.contador{
+    font-size:5rem;
+    font-weight:700;
+    animation:latido 1s infinite;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:600px){
+
+    .card{
+        padding:22px;
+    }
+
+    .card h1{
+        font-size:1.6rem;
+    }
+
+    .card p{
+        font-size:0.95rem;
+    }
+
+    .galeria img{
+        height:140px;
+    }
+
+    .final h1{
+        font-size:2.2rem;
+    }
+
+    .contador{
+        font-size:4rem;
+    }
+
+    .sobre{
+        font-size:5rem;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<!-- MUSICA -->
+<audio id="musica" loop>
+    <source src="musica.mp3" type="audio/mp3">
+</audio>
+
+<!-- CORAZONES -->
+
+<script>
+
+for(let i=0;i<100;i++){
+
+    let heart=document.createElement("div");
+
+    heart.classList.add("heart");
+
+    heart.innerHTML="❤️";
+
+    heart.style.left=Math.random()*100+"vw";
+
+    heart.style.fontSize=(Math.random()*25+10)+"px";
+
+    heart.style.animationDuration=(Math.random()*6+4)+"s";
+
+    document.body.appendChild(heart);
+}
+
+</script>
+
+<!-- P1 -->
+
+<div class="pantalla activa" id="p1">
+
+    <div class="card">
+
+        <h1>Hola Mamá ❤️</h1>
+
+        <p>
+            Hoy preparé algo muy especial para ti 🌸
+            <br><br>
+            Ve al patio y busca en una de tus flores 🌹
+        </p>
+
+        <div class="botones">
+
+            <button onclick="mostrar('p2')">
+                Ya fui ❤️
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- P2 -->
+
+<div class="pantalla" id="p2">
+
+    <div class="card">
+
+        <h1>¿Encontraste el mensaje? 🌸</h1>
+
+        <div class="botones">
+
+            <button onclick="mostrar('p3')">
+                Sí ❤️
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- P3 -->
+
+<div class="pantalla" id="p3">
+
+    <div class="card">
+
+        <h1>Ahora ve donde más te gusta estar ❤️</h1>
+
+        <p id="textoLugar2">
+            Sabes perfectamente a lo que me refiero 😊
+        </p>
+
+        <div class="botones" id="botonesLugar2">
+
+            <button onclick="mostrar('p4')">
+                Sí ❤️
+            </button>
+
+            <button onclick="mostrarPista2()">
+                No sé 😅
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- P4 -->
+
+<div class="pantalla" id="p4">
+
+    <div class="card">
+
+        <h1>Ahora ve a tu cuarto ❤️</h1>
+
+        <p>
+            Donde empiezas y terminas tus días 🌸
+        </p>
+
+        <div class="botones">
+
+            <button onclick="mostrar('p5')">
+                Ya estoy aquí ❤️
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- P5 -->
+
+<div class="pantalla" id="p5">
+
+    <div class="card">
+
+        <h1>Ahora ve al cuarto donde duermes mejor cuando hay viento 🌬️❤️</h1>
+
+        <div class="botones">
+
+            <button onclick="mostrar('p6')">
+                Ya llegué 🌸
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- P6 -->
+
+<div class="pantalla" id="p6">
+
+    <div class="card">
+
+        <h1>Ahora ve al cuarto más encerrado 🤭</h1>
+
+        <p>
+            Sí… ese mismo jajaja ❤️
+        </p>
+
+        <div class="botones">
+
+            <button onclick="mostrar('p7')">
+                Estoy aquí 😅
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- P7 -->
+
+<div class="pantalla" id="p7">
+
+    <div class="card">
+
+        <h1>Creo que ya sé dónde estás 👀</h1>
+
+        <p>
+            Sí… ahí mismo donde estás sentada ❤️
+            <br><br>
+            Siéntate un momento 🌸
+        </p>
+
+        <div class="botones">
+
+            <button onclick="mostrar('p7_2')">
+                Ya estoy sentada ❤️
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- P7_2 -->
+
+<div class="pantalla" id="p7_2">
+
+    <div class="card">
+
+        <h1>¿Listo? ¿Ya estás sentada? 👀</h1>
+
+        <div class="botones">
+
+            <button onclick="mostrar('p7_3')">
+                Sí ❤️
+            </button>
+
+            <button onclick="noSentada()">
+                No 😅
+            </button>
+
+        </div>
+
+        <p id="mensajeNoSentada"
+        style="margin-top:20px;font-weight:700;"></p>
+
+    </div>
+
+</div>
+
+<!-- P7_3 -->
+
+<div class="pantalla" id="p7_3">
+
+    <div class="card">
+
+        <h1>😂 Jajaja de por gusto te sentaste ❤️</h1>
+
+        <p>
+            Porque ahora tienes que ir abajo 🌸
+            <br><br>
+
+            Ve donde está la lavadora 👀
+        </p>
+
+        <div class="botones">
+
+            <button onclick="mostrar('p8')">
+                Ya estoy aquí ❤️
+            </button>
+
+            <button onclick="bucleLavadora()">
+                No 😅
+            </button>
+
+        </div>
+
+        <p id="mensajeLavadora"
+        style="margin-top:20px;font-weight:700;"></p>
+
+    </div>
+
+</div>
+
+<!-- P8 -->
+
+<div class="pantalla" id="p8">
+
+    <div class="card">
+
+        <h1>Busca una pequeña caja 🎁</h1>
+
+        <p>
+            Allí hay recuerdos muy importantes ❤️
+        </p>
+
+        <div class="botones">
+
+            <button onclick="mostrar('p9')">
+                La encontré ❤️
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- P9 -->
+
+<div class="pantalla" id="p9">
+
+    <div class="card">
+
+        <h1>Ahora ve afuera 🌹</h1>
+
+        <p>
+            Mira en la esquina 👀
+        </p>
+
+        <div class="botones">
+
+            <button onclick="mostrar('p10')">
+                Ya fui ❤️
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- P10 -->
+
+<div class="pantalla" id="p10">
+
+    <div class="card">
+
+        <h1>¿Viste algo? 👀</h1>
+
+        <div class="botones">
+
+            <button onclick="mostrar('p11')">
+                No 😢
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- P11 -->
+
+<div class="pantalla" id="p11">
+
+    <div class="card">
+
+        <h1>Entonces vuelve a entrar ❤️</h1>
+
+        <p id="textoLugar">
+            Y ve a tu lugar favorito 🌸
+        </p>
+
+        <div class="botones" id="botonesLugar">
+
+            <button onclick="mostrar('p12')">
+                Ya sé cuál es ❤️
+            </button>
+
+            <button onclick="mostrarPista()">
+                No sé cuál es 😅
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- P12 -->
+
+<div class="pantalla" id="p12">
+
+    <div class="card">
+
+        <h1>¿Sabes quién es la persona más importante de mi vida? ❤️</h1>
+
+        <div class="botones">
+
+            <button onclick="mostrar('p13')">
+                Yo ❤️
+            </button>
+
+            <button onclick="respuestaGraciosa()">
+                No sé 👀
+            </button>
+
+        </div>
+
+        <p id="respuestaNoSe"
+        style="margin-top:20px;font-weight:700;"></p>
+
+    </div>
+
+</div>
+
+<!-- P13 -->
+
+<div class="pantalla" id="p13">
+
+    <div class="card">
+
+        <h1>Exactamente mamá 🌹</h1>
+
+        <p>
+            Gracias por todo lo que haces por mí ❤️
+        </p>
+
+        <div class="botones">
+
+            <button onclick="iniciarCuenta()">
+                Continuar ❤️
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- CONTADOR -->
+
+<div class="pantalla" id="contador">
+
+    <div class="contador" id="numero">
+        3
+    </div>
+
+</div>
+
+<!-- GALERIA -->
+
+<div class="pantalla" id="p14">
+
+    <div class="card">
+
+        <h1>Nuestros mejores momentos ❤️</h1>
+
+        <div class="galeria">
+
+            <img src="foto1.jpg">
+            <img src="foto2.jpg">
+            <img src="foto3.jpg">
+            <img src="foto4.jpg">
+
+        </div>
+
+        <div class="botones">
+
+            <button onclick="mostrar('p15')">
+                Ver sorpresa ❤️
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- SOBRE -->
+
+<div class="pantalla" id="p15">
+
+    <div class="card">
+
+        <h1>Hay algo para ti ❤️</h1>
+
+        <p>
+            Toca el sobre 🌹
+        </p>
+
+        <div class="sobre" onclick="mostrar('p16')">
+            ✉️
+        </div>
+
+    </div>
+
+</div>
+
+<!-- MENSAJE -->
+
+<div class="pantalla" id="p16">
+
+    <div class="card">
+
+        <h1>Para Ti Mamá ❤️</h1>
+
+        <p>
+
+            Gracias mamá por cuidarme, enseñarme y protegerme todos estos años.
+            <br><br>
+
+            Gracias por enseñarme que las cosas se consiguen con 
+            <span class="resaltar">esfuerzo, dedicación y honestidad.</span>
+            <br><br>
+
+            Gracias por mostrarme el camino correcto y enseñarme a ser un hombre responsable, humilde y respetuoso.
+            <br><br>
+
+            Todo lo bueno que soy hoy es gracias a ti.
+            <br><br>
+
+            Gracias por nunca dejarme solo, por levantarme cuando me sentía mal y por confiar siempre en mí.
+            <br><br>
+
+            Tus consejos, tu amor y tus sacrificios hicieron que me convierta en la persona que soy hoy.
+            <br><br>
+
+            <span class="resaltar">
+                TE AMO MUCHÍSIMO MAMÁ ❤️
+            </span>
+
+        </p>
+
+        <div class="botones">
+
+            <button onclick="mostrar('p17')">
+                Final ❤️
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- FINAL -->
+
+<div class="pantalla" id="p17">
+
+    <div class="final">
+
+        <div class="flores">
+            🌹🌸💐🌺🌷
+        </div>
+
+        <h1>FELIZ DÍA MAMÁ ❤️</h1>
+
+        <p>
+
+            Gracias por todo tu amor infinito 🌹
+            <br>
+            Siempre serás mi mayor orgullo ❤️
+            <br><br>
+
+            Todo lo que soy hoy...
+            <br>
+            es gracias a ti ❤️
+
+        </p>
+
+        <div class="flores">
+            🌷🌺💐🌸🌹
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function mostrar(id){
+
+    let pantallas=document.querySelectorAll(".pantalla");
+
+    pantallas.forEach(p=>{
+
+        p.classList.remove("activa");
+
+    });
+
+    document.getElementById(id).classList.add("activa");
+}
+
+/* SI NO SE SIENTA */
+
+function noSentada(){
+
+    document.getElementById("mensajeNoSentada").innerHTML=
+    "😠 ¿Y por qué no te sientas?<br><br>No habrá sorpresa si no te sientas ❤️<br><br>¿Ya te sentaste?";
+}
+
+/* BUCLE LAVADORA */
+
+function bucleLavadora(){
+
+    document.getElementById("mensajeLavadora").innerHTML=
+    "😤 Aquí nos vamos a quedar hasta que vayas jajaja ❤️";
+}
+
+/* RESPUESTA GRACIOSA */
+
+function respuestaGraciosa(){
+
+    document.getElementById("respuestaNoSe").innerHTML=
+    "😂 JAJA QUE GRACIOSA ❤️<br><br>Obviamente eres tú mamá 🌹";
+}
+
+/* PISTA LUGAR FAVORITO */
+
+function mostrarPista(){
+
+    document.getElementById("textoLugar").innerHTML=
+    "💡 Te daré una pista...<br><br>Es donde pasas tiempo cuando no quieres hacer nada 😅❤️<br><br>Ahora sí te acordaste verdad jejeje 🌸";
+
+    document.getElementById("botonesLugar").innerHTML=`
+
+        <button onclick="mostrar('p12')">
+            Listo, ya estoy aquí ❤️
+        </button>
+
+    `;
+}
+
+/* PISTA PANTALLA 3 */
+
+function mostrarPista2(){
+
+    document.getElementById("textoLugar2").innerHTML=
+    "💡 Te diré una pista...<br><br>Es donde pasas tiempo cuando no quieres estar haciendo nada 😅❤️<br><br>Ahora sí te acordaste verdad jejeje 🌸";
+
+    document.getElementById("botonesLugar2").innerHTML=`
+
+        <button onclick="mostrar('p4')">
+            Listo ya estoy aquí ❤️
+        </button>
+
+    `;
+}
+
+/* CUENTA REGRESIVA */
+
+function iniciarCuenta(){
+
+    mostrar("contador");
+
+    let numero=3;
+
+    let intervalo=setInterval(()=>{
+
+        numero--;
+
+        document.getElementById("numero").innerHTML=numero;
+
+        if(numero==0){
+
+            clearInterval(intervalo);
+
+            document.getElementById("musica").play();
+
+            mostrar("p14");
+        }
+
+    },1000);
+}
+
+</script>
+
+</body>
+</html>
